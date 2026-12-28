@@ -40,7 +40,7 @@
       font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
       display: flex;
       justify-content: center;
-      padding: 20px 14px 96px;
+      padding: 20px 14px 48px;
     }
 
     /* Falling Rose Petals */
@@ -286,9 +286,7 @@
       color: var(--muted);
     }
 
-    .music-fab { position: fixed; right: 16px; bottom: 16px; z-index: 30; background: var(--wine-deep); color: var(--gold-light); border: 1.5px solid var(--gold-light); border-radius: 999px; padding: 11px 16px; font-size: 12.5px; font-weight: 600; cursor: pointer; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); display: none; }
-    .music-fab.visible { display: inline-flex; align-items: center; gap: 6px; }
-    .toast { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); background: var(--wine-deep); color: var(--gold-light); border: 1px solid rgba(244, 220, 160, 0.4); padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 40; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--wine-deep); color: var(--gold-light); border: 1px solid rgba(244, 220, 160, 0.4); padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 40; }
     .toast.show { opacity: 1; }
   </style>
 </head>
@@ -306,7 +304,7 @@
         <!-- Split Seal Poster Screen -->
         <section class="seal-screen" id="sealScreen">
           <div class="seal-poster">
-            <img class="couple-img" src="Animated final.jpeg" alt="Praveen Kumar and Lalitha" />
+            <img class="couple-img" src="couple.jpg" alt="Praveen Kumar and Lalitha" />
             <div class="seal-poster-overlay">
               <div class="seal-poster-kicker" id="sealPosterKicker">Shubha Vivaham</div>
               <div class="seal-poster-names">Praveen &amp; Lalitha</div>
@@ -418,7 +416,6 @@
     </div>
   </main>
 
-  <button class="music-fab" id="musicBtn" type="button">❚❚ Pause Music</button>
   <div class="toast" id="toast">Link copied!</div>
 
   <script>
@@ -440,7 +437,7 @@
         } else {
           img.src = fallbackSvg;
         }
-      }, { once: false });
+      });
     });
 
     const petalsEl = document.getElementById('petals');
@@ -464,64 +461,59 @@
       guestBanner.style.display = 'block';
     }
 
-    const musicBtn = document.getElementById('musicBtn');
-    let audio = null, hasSongFile = false, playing = false, synthTimer = null, actx = null;
+    const SONG_SOURCES = ['songs.mp3', 'song.mp3'];
+    let audio = null;
+    let audioUnlocked = false;
+    let sourceIdx = 0;
 
-    fetch('song.mp3', { method: 'HEAD' }).then((res) => {
-      if (res.ok) {
-        hasSongFile = true;
-        audio = new Audio('song.mp3');
-        audio.loop = true;
-        audio.preload = 'auto';
-      }
-    }).catch(() => {});
-
-    function startSynth() {
-      const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
-      actx = new (window.AudioContext || window.webkitAudioContext)();
-      let i = 0;
-      const playNote = () => {
-        if (!actx) return;
-        const osc = actx.createOscillator();
-        const gain = actx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = notes[i++ % notes.length];
-        gain.gain.setValueAtTime(0.001, actx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.04, actx.currentTime + 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1.4);
-        osc.connect(gain).connect(actx.destination);
-        osc.start();
-        osc.stop(actx.currentTime + 1.45);
-      };
-      playNote();
-      synthTimer = setInterval(playNote, 1200);
+    function configureMediaSession(el) {
+      if (!('mediaSession' in navigator)) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'Praveen & Lalitha — Wedding Invitation',
+          artist: 'Shubha Vivaham',
+          album: '25 Feb 2027 • Visakhapatnam',
+          artwork: [{ src: new URL('couple.jpg', location.href).href, sizes: '512x512', type: 'image/jpeg' }]
+        });
+        navigator.mediaSession.setActionHandler('play', () => el.play().catch(() => {}));
+        navigator.mediaSession.setActionHandler('pause', () => el.pause());
+      } catch {}
     }
 
-    async function startMusic() {
-      if (playing) return;
-      if (hasSongFile && audio) {
-        try {
-          await audio.play();
-          musicBtn.textContent = '❚❚ Pause Song';
-          playing = true;
-          return;
-        } catch {}
-      }
-      startSynth();
-      musicBtn.textContent = '❚❚ Pause Chime';
-      playing = true;
+    function createAudio() {
+      if (audio) return audio;
+      const el = new Audio(SONG_SOURCES[sourceIdx]);
+      el.loop = true;
+      el.preload = 'auto';
+      el.playsInline = true;
+      el.setAttribute('playsinline', '');
+      el.setAttribute('webkit-playsinline', '');
+      el.addEventListener('error', () => {
+        sourceIdx += 1;
+        if (sourceIdx < SONG_SOURCES.length) {
+          el.src = SONG_SOURCES[sourceIdx];
+          el.load();
+          if (audioUnlocked) el.play().catch(() => {});
+        }
+      });
+      configureMediaSession(el);
+      audio = el;
+      return audio;
     }
 
-    musicBtn?.addEventListener('click', async () => {
-      if (!playing) {
-        await startMusic();
-      } else {
-        audio?.pause();
-        clearInterval(synthTimer);
-        actx?.close();
-        actx = null;
-        playing = false;
-        musicBtn.textContent = '♪ Play Music';
+    function playAudioSync() {
+      const el = createAudio();
+      const promise = el.play();
+      if (promise && typeof promise.then === 'function') {
+        promise.then(() => {
+          audioUnlocked = true;
+        }).catch(() => {});
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && audioUnlocked && audio && audio.paused) {
+        audio.play().catch(() => {});
       }
     });
 
@@ -545,15 +537,14 @@
       ctx.fillText('Scratch Here ✨', canvas.width / 2, canvas.height / 2 + 6);
     }
 
-    document.getElementById('openSealBtn')?.addEventListener('click', async () => {
+    document.getElementById('openSealBtn')?.addEventListener('click', () => {
+      playAudioSync();
       if (sealScreen) sealScreen.style.display = 'none';
       shell?.classList.add('opened');
       inviteScreen?.classList.add('active');
       petalsEl?.classList.add('active');
-      musicBtn?.classList.add('visible');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       requestAnimationFrame(initScratch);
-      await startMusic();
     });
 
     function scratchAt(clientX, clientY) {
