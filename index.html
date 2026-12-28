@@ -347,7 +347,7 @@
 
     const guest = new URLSearchParams(location.search).get('to');
     if (guest) {
-      document.getElementById('guestGreeting').textContent = Warmly welcoming ${guest};
+      document.getElementById('guestGreeting').textContent = "Warmly welcoming " + guest;
     }
 
     let telugu = false;
