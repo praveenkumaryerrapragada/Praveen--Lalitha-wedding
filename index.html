@@ -1,257 +1,130 @@
-<!DOCTYPE html>
+[3:03 pm, 28/12/2026] Praveen Kumar:       telug…
+[3:31 pm, 28/12/2026] Praveen Kumar: <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Praveen Kumar &amp; Lalitha — Wedding Invitation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --maroon: #4a0e17;
-      --maroon-deep: #2c060c;
-      --ivory: #fbf5ea;
-      --gold: #c99b3b;
-      --gold-light: #f0d58c;
-      --ink: #2b1819;
+      --bg-outer: #dfe5df; --paper: #f6f4ef; --paper-soft: #fbf9f5;
+      --ink: #24332c; --muted: #5d6963; --terracotta: #c8644e;
+      --terracotta-dark: #a94e3a; --gold: #c99b3b; --gold-light: #f3d88c;
+      --maroon: #3b0a12; --line: rgba(36, 51, 44, 0.16);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at top, #6b1623 0%, var(--maroon-deep) 65%);
-      color: var(--ink);
-      font-family: 'Cormorant Garamond', 'Noto Sans Telugu', Georgia, serif;
       min-height: 100vh;
-      overflow-x: hidden;
-      padding: 16px 14px 96px;
+      background: radial-gradient(circle at top, #e8ede8 0%, var(--bg-outer) 100%);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
+      display: flex; justify-content: center; padding: 20px 14px 96px; overflow-x: hidden;
     }
-    .petals {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
+    .petals { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
     .petal {
-      position: absolute;
-      top: -24px;
-      width: 12px;
-      height: 18px;
-      border-radius: 60% 40% 60% 40%;
-      background: linear-gradient(135deg, #f6b84c, #d96b27);
-      opacity: 0.72;
-      animation: fall linear infinite;
+      position: absolute; top: -24px; width: 10px; height: 14px;
+      border-radius: 100% 0 100% 40%;
+      background: linear-gradient(135deg, #f4c6be, #c8644e);
+      opacity: 0.55; animation: fall linear infinite;
     }
     @keyframes fall {
-      0% { transform: translateY(-24px) rotate(0deg); }
-      100% { transform: translateY(110vh) rotate(360deg); }
+      0% { transform: translateY(-24px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.6; }
+      100% { transform: translateY(105vh) rotate(340deg); opacity: 0; }
     }
-    .wrap {
-      position: relative;
-      z-index: 2;
-      max-width: 540px;
-      margin: 0 auto;
+    .shell { width: 100%; max-width: 470px; position: relative; z-index: 10; }
+    .card-frame {
+      background: var(--paper); border-radius: 26px; padding: 14px;
+      box-shadow: 0 24px 60px rgba(24, 35, 30, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.7);
     }
-    .topbar {
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: rgba(44, 6, 12, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(240, 213, 140, 0.45);
-      border-radius: 999px;
-      padding: 8px 14px;
-      margin-bottom: 14px;
-      color: var(--gold-light);
-      font-size: 14px;
+    .inner-border {
+      border: 1.5px solid rgba(200, 100, 78, 0.35); border-radius: 20px;
+      padding: 28px 22px 30px;
+      background: linear-gradient(180deg, var(--paper-soft) 0%, var(--paper) 100%);
     }
-    .btn-pill {
-      background: transparent;
-      color: var(--gold-light);
-      border: 1px solid rgba(240, 213, 140, 0.55);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 13px;
-      cursor: pointer;
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .eyebrow-small { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .lang-btn {
+      border: 1px solid var(--terracotta); background: transparent; color: var(--terracotta-dark);
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .card {
-      background: var(--ivory);
-      border: 2px solid var(--gold);
-      border-radius: 24px;
-      padding: 26px 20px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
-      text-align: center;
+    .seal-screen { text-align: center; padding: 18px 6px 12px; }
+    .telugu-kicker { font-family: 'Noto Sans Telugu', serif; color: var(--terracotta); font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .invite-kicker { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+    .cover-names { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; line-height: 1.02; font-weight: 500; }
+    .amp { display: block; font-style: italic; color: var(--terracotta); font-size: 34px; margin: 6px 0; }
+    .cover-date { margin-top: 18px; font-size: 15px; color: var(--muted); }
+    .seal-wrap { margin: 38px auto 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .wax-seal {
+      width: 116px; height: 116px; border-radius: 50%; border: none; cursor: pointer;
+      background: radial-gradient(circle at 32% 28%, #df7a63 0%, #c8644e 58%, #984230 100%);
+      color: #fbf4ee; font-family: 'Cinzel', serif; font-size: 24px; font-weight: 700;
+      position: relative; box-shadow: 0 14px 28px rgba(169, 78, 58, 0.34);
     }
-    .blessing {
-      color: var(--maroon);
-      font-family: 'Cinzel', 'Noto Sans Telugu', serif;
-      letter-spacing: 1.5px;
-      font-size: 13px;
-      margin-bottom: 8px;
+    .wax-seal::before {
+      content: ""; position: absolute; inset: 8px; border-radius: 50%;
+      border: 1.5px dashed rgba(251, 244, 238, 0.65);
     }
-    #guestGreeting {
-      color: #7c2d12;
-      font-style: italic;
-      font-size: 19px;
-      margin-bottom: 6px;
+    .seal-hint { font-size: 13px; color: var(--muted); }
+    .invite-screen { display: none; animation: fadeUp 0.55s ease; }
+    .invite-screen.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-block { text-align: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .elders { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .headline { font-family: 'Cormorant Garamond', serif; font-size: 36px; line-height: 1.08; font-weight: 500; }
+    .headline em { color: var(--terracotta); font-style: italic; }
+    .sub-copy { margin-top: 12px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--gold); }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,155,59,0.6), transparent); }
+    .family-grid { text-align: center; display: grid; gap: 14px; }
+    .role-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta-dark); font-weight: 700; }
+    .person-name { font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.12; font-weight: 600; margin-top: 3px; }
+    .parents { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .guest-banner {
+      margin-top: 16px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(200,100,78,0.08); color: var(--terracotta-dark);
+      font-size: 13px; font-weight: 600; text-align: center; display: none;
     }
-    h1 {
-      font-family: 'Cinzel', 'Noto Sans Telugu', serif;
-      color: var(--maroon);
-      font-size: 30px;
-      line-height: 1.2;
-      margin-bottom: 18px;
-    }
-    .photo-stage {
-      position: relative;
-      margin: 0 auto 22px;
-      padding: 10px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold), #8f6218, var(--gold-light));
-      box-shadow: 0 12px 30px rgba(74, 14, 23, 0.25);
-      overflow: hidden;
-    }
-    .photo-stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%);
-      transform: translateX(-140%);
-      animation: shimmer 5.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes shimmer {
-      0%, 70% { transform: translateX(-140%); }
-      100% { transform: translateX(140%); }
-    }
-    .photo-frame {
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2px solid var(--maroon);
-      background: #1d090c;
-    }
-    .photo-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-      animation: kenBurns 14s ease-in-out infinite alternate;
-    }
-    @keyframes kenBurns {
-      0% { transform: scale(1) translateY(0); }
-      100% { transform: scale(1.06) translateY(-6px); }
-    }
-    .invite-copy {
-      font-size: 18px;
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 14px 0 22px;
-    }
-    .cd-box {
-      background: var(--maroon);
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
-      padding: 10px 4px;
-    }
-    .cd-box strong { display: block; font-size: 22px; }
-    .cd-box span { font-size: 12px; opacity: 0.85; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0; }
+    .cd-box { background: var(--maroon); color: var(--gold-light); border-radius: 14px; padding: 12px 6px; text-align: center; }
+    .cd-box strong { display: block; font-family: 'Cinzel', serif; font-size: 22px; }
+    .cd-box span { font-size: 11px; opacity: 0.85; }
     .section-box {
-      background: #fffdf8;
-      border: 1px solid rgba(201, 155, 59, 0.55);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
+      background: #fff; border: 1px solid var(--line); border-radius: 18px;
+      padding: 18px 16px; margin-top: 14px; text-align: center;
     }
-    .section-title {
-      font-family: 'Cinzel', 'Noto Sans Telugu', serif;
-      color: var(--maroon);
-      font-size: 17px;
-      margin-bottom: 10px;
-    }
+    .section-title { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terracotta-dark); font-weight: 700; margin-bottom: 10px; }
     .scratch-wrap {
-      position: relative;
-      height: 124px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid var(--gold);
-      background: #3b0a12;
-      color: var(--gold-light);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      position: relative; background: var(--maroon); color: var(--gold-light);
+      border-radius: 14px; padding: 24px 14px; overflow: hidden; min-height: 108px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
     }
-    #scratchCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: pointer;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 10px;
-    }
+    #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    .venue-copy { font-size: 14.5px; line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--gold);
-      background: var(--maroon);
-      color: var(--gold-light);
-      text-decoration: none;
-      font-size: 15px;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--maroon);
+      background: var(--maroon); color: var(--gold-light);
     }
-    .btn.secondary {
-      background: #fff;
-      color: var(--maroon);
-    }
+    .btn.secondary { background: transparent; color: var(--maroon); }
     .music-fab {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 30;
-      background: var(--maroon);
-      color: var(--gold-light);
-      border: 2px solid var(--gold-light);
-      border-radius: 999px;
-      padding: 12px 16px;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      position: fixed; right: 16px; bottom: 16px; z-index: 30;
+      background: var(--maroon); color: var(--gold-light);
+      border: 2px solid var(--gold-light); border-radius: 999px;
+      padding: 11px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: none;
     }
+    .music-fab.visible { display: inline-flex; align-items: center; gap: 6px; }
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 76px;
-      transform: translateX(-50%);
-      background: #1f060a;
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      z-index: 40;
-      pointer-events: none;
+      position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 13px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 40;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -259,231 +132,164 @@
 <body>
   <div class="petals" id="petals"></div>
 
-  <div class="wrap">
-    <div class="topbar">
-      <span>Yerrapragada Wedding</span>
-      <button class="btn-pill" id="langBtn" type="button">తెలుగు</button>
+  <main class="shell">
+    <div class="card-frame">
+      <div class="inner-border">
+        <div class="top-bar">
+          <span class="eyebrow-small" id="topLabel">Wedding Invitation</span>
+          <button class="lang-btn" id="langBtn" type="button">తెలుగు</button>
+        </div>
+
+        <section class="seal-screen" id="sealScreen">
+          <div class="telugu-kicker" id="sealTelugu">శుభలేఖ • వివాహ ఆహ్వానం</div>
+          <div class="invite-kicker" id="sealKicker">You're Invited to the Marriage of</div>
+          <h1 class="cover-names">
+            Praveen Kumar
+            <span class="amp">&amp;</span>
+            Lalitha
+          </h1>
+          <p class="cover-date" id="coverDate">Thursday • 25 February 2027</p>
+
+          <div class="seal-wrap">
+            <button class="wax-seal" id="openSealBtn" type="button" aria-label="Open wedding invitation">
+              P&amp;L
+            </button>
+            <p class="seal-hint" id="sealHint">Tap the seal to open • with music</p>
+          </div>
+        </section>
+
+        <section class="invite-screen" id="inviteScreen">
+          <div class="hero-block">
+            <div class="elders" id="eldersText">With the Blessings of Our Elders</div>
+            <h2 class="headline" id="headlineText">Two families, <em>one eternal</em> beginning</h2>
+            <p class="sub-copy" id="inviteCopy">
+              Together with our families, we joyfully invite you to grace the marriage ceremony and share in our blessings.
+            </p>
+            <div class="guest-banner" id="guestBanner"></div>
+          </div>
+
+          <div class="divider">✦</div>
+
+          <div class="family-grid">
+            <div>
+              <div class="role-label" id="groomRole">The Groom</div>
+              <div class="person-name" id="groomName">Chi. Praveen Kumar</div>
+              <div class="parents" id="groomParents">Beloved son of Sri Yerrapragada Upamakara Rao Chitti Babu &amp; Smt. Rama Devi</div>
+            </div>
+
+            <div class="amp" style="margin: 0; font-size: 28px;">&amp;</div>
+
+            <div>
+              <div class="role-label" id="brideRole">The Bride</div>
+              <div class="person-name" id="brideName">Chi.La.Sow. Veerabadra Satya Lalitha</div>
+              <div class="parents" id="brideParents">Beloved daughter of Sri Alamuru Subba Rao &amp; Smt. Lakshmi Ratnam, Visakhapatnam</div>
+            </div>
+          </div>
+
+          <div class="countdown" aria-label="Wedding countdown">
+            <div class="cd-box"><strong id="cdDays">0</strong><span>Days</span></div>
+            <div class="cd-box"><strong id="cdHours">0</strong><span>Hours</span></div>
+            <div class="cd-box"><strong id="cdMins">0</strong><span>Mins</span></div>
+            <div class="cd-box"><strong id="cdSecs">0</strong><span>Secs</span></div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title" id="scratchTitle">Scratch to Reveal Muhurtham</div>
+            <div class="scratch-wrap">
+              <div style="font-size:20px;font-weight:700;">25 Feb 2027 • 11:59 PM</div>
+              <div style="font-size:14px;">Swathi Nakshatram • Vrischika Lagnam</div>
+              <canvas id="scratchCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title" id="lunchTitle">Pre-Wedding Lunch • 24 Feb 2027 (12:00 PM)</div>
+            <p class="venue-copy" id="lunchVenue">
+              <strong>Venue:</strong><br />
+              Rama Nilayam (Residence), Jammunarayanapuram, Padalapeta, Vizianagaram
+            </p>
+            <div class="actions">
+              <a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Rama+Nilayam+Padalapeta+Vizianagaram">Google Maps</a>
+              <a class="btn secondary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Praveen+%26+Lalitha+Pre-Wedding+Lunch&dates=20270224T063000Z/20270224T093000Z&location=Rama+Nilayam,+Padalapeta,+Vizianagaram">Add to Calendar</a>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title" id="muhurthamTitle">Sumuhurtham • 25 Feb 2027 (11:59 PM)</div>
+            <p class="venue-copy" id="muhurthamVenue">
+              <strong>Marriage Venue:</strong><br />
+              Savera Function Hall, Opp. A.U. Women's College, Sivajipalem, Visakhapatnam
+            </p>
+            <div class="actions">
+              <a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=Savera+Function+Hall+Sivajipalem+Visakhapatnam">Google Maps</a>
+              <a class="btn secondary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Praveen+Kumar+%26+Lalitha+Wedding+Sumuhurtham&dates=20270225T182900Z/20270225T210000Z&location=Savera+Function+Hall,+Sivajipalem,+Visakhapatnam">Add to Calendar</a>
+              <button class="btn secondary" type="button" id="icsBtn">.ics File</button>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title" id="shareTitle">Share Invite</div>
+            <div class="actions">
+              <button class="btn" type="button" id="copyLinkBtn">Copy Link</button>
+              <a class="btn secondary" target="_blank" rel="noopener" id="waShareBtn" href="#">Share on WhatsApp</a>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
+  </main>
 
-    <main class="card">
-      <div class="blessing" id="blessingText">SRIRASTHU • SUBHAMASTHU • AVIGHNAMASTHU</div>
-      <div id="guestGreeting"></div>
-      <h1 id="coupleHeading">Praveen Kumar<br>&amp; Lalitha</h1>
-
-      <div class="photo-stage">
-        <div class="photo-frame">
-          <img src="couple.jpg" alt="Praveen Kumar and Lalitha" />
-        </div>
-      </div>
-
-      <p class="invite-copy" id="inviteCopy">
-        Sri Yerrapragada Upamakara Rao Chitti Babu &amp; Smt. Rama Devi warmly invite you to the marriage of their son
-        <strong>Chi. Praveen Kumar</strong> with <strong>Chi.La.Sow. Veerabadra Satya Lalitha</strong>
-        (daughter of Sri Alamuru Subba Rao &amp; Smt. Lakshmi Ratnam, Visakhapatnam).
-      </p>
-
-      <div class="countdown">
-        <div class="cd-box"><strong id="cdDays">0</strong><span>Days</span></div>
-        <div class="cd-box"><strong id="cdHours">0</strong><span>Hours</span></div>
-        <div class="cd-box"><strong id="cdMins">0</strong><span>Mins</span></div>
-        <div class="cd-box"><strong id="cdSecs">0</strong><span>Secs</span></div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title" id="scratchTitle">Scratch to Reveal Muhurtham</div>
-        <div class="scratch-wrap">
-          <div style="font-size:20px;font-weight:700;">25 Feb 2027 • 11:59 PM</div>
-          <div style="font-size:15px;">Swathi Nakshatram • Vrischika Lagnam</div>
-          <canvas id="scratchCanvas"></canvas>
-        </div>
-        <div class="actions">
-        </div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">Pre-Wedding Lunch • 24 Feb 2027 (12:00 PM)</div>
-        <p style="font-size:16px;">Residence, Jammunarayanapuram, Padalapeta, Vizianagaram</p>
-        <div class="actions">
-          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Rama+Nilayam/@18.0983469,83.4282641,17z/data=!3m1!4b1!4m6!3m5!1s0x3a3bfb0042895ae1:0x4f777a7e80e3438e!8m2!3d18.0983418!4d83.430839!16s%2Fg%2F11x_4pscl3?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">Google Maps</a>
-          <a class="btn secondary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Praveen+%26+Lalitha+Wedding+Lunch&dates=20270224T063000Z/20270224T093000Z&ctz=Asia/Kolkata&details=Hosted+by+Sri+Yerrapragada+Upamakara+Rao+Chitti+Babu+%26+Smt.+Rama+Devi.+12:00+PM+IST+onwards.&location=Rama+Nilayam,+Padalapeta,+Vizianagaram">Add to Calendar</a>
-        </div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">Sumuhurtham • 25 Feb 2027 (11:59 PM)</div>
-        <p style="font-size:16px;"><strong>Marriage Venue:</strong><br>Savera Function Hall, Opp. A.U. Women's College, Sivajipalem, Visakhapatnam</p>
-        <div class="actions">
-          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Savera+Function+hall/@17.9224112,83.2070445,11z/data=!4m22!1m15!4m14!1m6!1m2!1s0x3a3be517fcf0885f:0xe85104bb5f291d8d!2sVizianagaram,+Andhra+Pradesh!2m2!1d83.3955506!2d18.1066576!1m6!1m2!1s0x3a39430043c540bf:0xdd7d1b9afbfe6958!2sSavera+Function+hall,+9-6-39,+Shivaji+Palem,+Pithapuram+Colony,+Maddilapalem,+Visakhapatnam,+Andhra+Pradesh+530017!2m2!1d83.3289494!2d17.7366685!3m5!1s0x3a39430043c540bf:0xdd7d1b9afbfe6958!8m2!3d17.7366716!4d83.3289502!16s%2Fg%2F11zk6yt3vv?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">Google Maps</a>
-          <a class="btn secondary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Praveen+%26+Lalitha+Sumuhurtham&dates=20270225T182900Z/20270225T210000Z&location=Savera+Function+Hall,+Sivajipalem,+Visakhapatnam">Add to Calendar</a>
-          
-        </div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">Share Invite</div>
-        <div class="actions">
-          <button class="btn" type="button" id="copyLinkBtn">Copy Link</button>
-          <a class="btn secondary" target="_blank" rel="noopener" id="waShareBtn" href="#">Share on WhatsApp</a>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <button class="music-fab" id="musicBtn" type="button">♪ Play Music</button>
+  <button class="music-fab" id="musicBtn" type="button">❚❚ Pause Music</button>
   <audio id="bgAudio" src="song.mp3" loop preload="auto"></audio>
   <div class="toast" id="toast">Link copied!</div>
 
   <script>
-  const petalsEl = document.getElementById('petals');
-  if (petalsEl) {
-    for (let i = 0; i < 16; i++) {
-      const p = document.createElement('div');
-      p.className = 'petal';
-      p.style.left = (Math.random() * 100) + '%';
-      p.style.animationDuration = (7 + Math.random() * 6) + 's';
-      p.style.animationDelay = (Math.random() * 6) + 's';
-      petalsEl.appendChild(p);
+    const petalsEl = document.getElementById('petals');
+    if (petalsEl) {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 100) + '%';
+        p.style.animationDuration = (7 + Math.random() * 6) + 's';
+        p.style.animationDelay = (Math.random() * 6) + 's';
+        petalsEl.appendChild(p);
+      }
     }
-  }
 
-  const guest = new URLSearchParams(location.search).get('to');
-  const guestEl = document.getElementById('guestGreeting');
-  if (guest && guestEl) {
-    guestEl.textContent = 'Warmly welcoming ' + guest;
-  }
-
-  let telugu = false;
-  const langBtn = document.getElementById('langBtn');
-  if (langBtn) {
-    langBtn.addEventListener('click', (e) => {
-      telugu = !telugu;
-      e.target.textContent = telugu ? 'English' : 'తెలుగు';
-      const blessing = document.getElementById('blessingText');
-      const heading = document.getElementById('coupleHeading');
-      const copy = document.getElementById('inviteCopy');
-      if (blessing) {
-        blessing.textContent = telugu
-          ? 'శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు'
-          : 'SRIRASTHU • SUBHAMASTHU • AVIGHNAMASTHU';
-      }
-      if (heading) {
-        heading.innerHTML = telugu
-          ? 'ప్రవీణ్ కుమార్<br>&amp; లలిత'
-          : 'Praveen Kumar<br>&amp; Lalitha';
-      }
-      if (copy) {
-        copy.innerHTML = telugu
-          ? 'శ్రీ యర్రాప్రగడ ఉప్మాకరరావు చిట్టిబాబు &amp; శ్రీమతి రమాదేవి దంపతుల కుమారుడు <strong>ప్రవీణ్ కుమార్</strong> మరియు విశాఖపట్నం నివాసులు శ్రీ ఆలమూరు సుబ్బారావు &amp; లక్ష్మీరత్నం గార్ల కుమార్తె <strong>వీరభద్ర సత్య లలిత</strong> గార్ల వివాహ మహోత్సవానికి సాదర ఆహ్వానం.'
-          : 'Sri Yerrapragada Upamakara Rao Chitti Babu &amp; Smt. Rama Devi warmly invite you to the marriage of their son <strong>Chi. Praveen Kumar</strong> with <strong>Chi.La.Sow. Veerabadra Satya Lalitha</strong> (daughter of Sri Alamuru Subba Rao &amp; Smt. Lakshmi Ratnam, Visakhapatnam).';
-      }
-    });
-  }
-
-  const target = new Date('2027-02-25T23:59:00+05:30').getTime();
-  function tick() {
-    const diff = Math.max(0, target - Date.now());
-    const d = document.getElementById('cdDays');
-    const h = document.getElementById('cdHours');
-    const m = document.getElementById('cdMins');
-    const s = document.getElementById('cdSecs');
-    if (d) d.textContent = Math.floor(diff / 86400000);
-    if (h) h.textContent = Math.floor((diff % 86400000) / 3600000);
-    if (m) m.textContent = Math.floor((diff % 3600000) / 60000);
-    if (s) s.textContent = Math.floor((diff % 60000) / 1000);
-  }
-  tick();
-  setInterval(tick, 1000);
-
-  const canvas = document.getElementById('scratchCanvas');
-  const ctx = canvas ? canvas.getContext('2d') : null;
-  let drawing = false;
-  function initScratch() {
-    if (!canvas || !ctx || !canvas.parentElement) return;
-    const rect = canvas.parentElement.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    ctx.globalCompositeOperation = 'source-over';
-    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    grad.addColorStop(0, '#f3d88c');
-    grad.addColorStop(0.5, '#c99b3b');
-    grad.addColorStop(1, '#f3d88c');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#3b0a12';
-    ctx.font = 'bold 17px Cinzel, serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Scratch Here ✨', canvas.width / 2, canvas.height / 2 + 6);
-  }
-  initScratch();
-  function scratchAt(clientX, clientY) {
-    if (!canvas || !ctx) return;
-    const r = canvas.getBoundingClientRect();
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath();
-    ctx.arc(clientX - r.left, clientY - r.top, 22, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  if (canvas) {
-    canvas.addEventListener('pointerdown', (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
-    window.addEventListener('pointermove', (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
-    window.addEventListener('pointerup', () => { drawing = false; });
-  }
-  document.getElementById('resetScratch')?.addEventListener('click', initScratch);
-
-  document.getElementById('icsBtn')?.addEventListener('click', () => {
-    const ics = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
-      'DTSTART:20270225T182900Z', 'DTEND:20270225T210000Z',
-      'SUMMARY:Praveen Kumar & Lalitha Sumuhurtham',
-      'DESCRIPTION:Swathi Nakshatram, Vrischika Lagnam. Pre-wedding lunch on 24 Feb 2027 at 12:00 PM IST at Padalapeta, Vizianagaram.',
-      'LOCATION:Savera Function Hall, Opp. A.U. Womens College, Sivajipalem, Visakhapatnam',
-      'END:VEVENT', 'END:VCALENDAR'
-    ].join('\r\n');
-    const blob = new Blob([ics], { type: 'text/calendar' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'wedding-sumuhurtham.ics';
-    a.click();
-  });
-
-  const shareUrl = location.href;
-  const waText = encodeURIComponent("You're warmly invited to Praveen Kumar & Lalitha's wedding on 25 Feb 2027 (11:59 PM) at Savera Function Hall, Visakhapatnam: " + shareUrl);
-  const waBtn = document.getElementById('waShareBtn');
-  if (waBtn) waBtn.href = 'https://wa.me/?text=' + waText;
-
-  const toast = document.getElementById('toast');
-  document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
-    try { await navigator.clipboard?.writeText(shareUrl); } catch {}
-    if (toast) {
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2000);
+    const guest = new URLSearchParams(location.search).get('to');
+    const guestBanner = document.getElementById('guestBanner');
+    if (guest && guestBanner) {
+      guestBanner.textContent = 'Warmly welcoming ' + guest;
+      guestBanner.style.display = 'block';
     }
-  });
 
-  const audio = document.getElementById('bgAudio');
-  const musicBtn = document.getElementById('musicBtn');
-  let playing = false, synthTimer = null, actx = null;
-  function startSynth() {
-    const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
-    actx = new (window.AudioContext || window.webkitAudioContext)();
-    let i = 0;
-    const playNote = () => {
-      const osc = actx.createOscillator();
-      const gain = actx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = notes[i++ % notes.length];
-      gain.gain.setValueAtTime(0.001, actx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.04, actx.currentTime + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1.4);
-      osc.connect(gain).connect(actx.destination);
-      osc.start();
-      osc.stop(actx.currentTime + 1.45);
-    };
-    playNote();
-    synthTimer = setInterval(playNote, 1200);
-  }
-  musicBtn?.addEventListener('click', async () => {
-    if (!playing) {
+    const audio = document.getElementById('bgAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    let playing = false, synthTimer = null, actx = null;
+
+    function startSynth() {
+      const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      let i = 0;
+      const playNote = () => {
+        if (!actx) return;
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = notes[i++ % notes.length];
+        gain.gain.setValueAtTime(0.001, actx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.04, actx.currentTime + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1.4);
+        osc.connect(gain).connect(actx.destination);
+        osc.start();
+        osc.stop(actx.currentTime + 1.45);
+      };
+      playNote();
+      synthTimer = setInterval(playNote, 1200);
+    }
+
+    async function startMusic() {
+      if (playing) return;
       try {
         await audio.play();
         musicBtn.textContent = '❚❚ Pause Song';
@@ -492,15 +298,135 @@
         musicBtn.textContent = '❚❚ Pause Chime';
       }
       playing = true;
-    } else {
-      audio?.pause();
-      clearInterval(synthTimer);
-      actx?.close();
-      actx = null;
-      playing = false;
-      musicBtn.textContent = '♪ Play Music';
     }
-  });
-</script>
+
+    musicBtn?.addEventListener('click', async () => {
+      if (!playing) {
+        await startMusic();
+      } else {
+        audio?.pause();
+        clearInterval(synthTimer);
+        actx?.close();
+        actx = null;
+        playing = false;
+        musicBtn.textContent = '♪ Play Music';
+      }
+    });
+
+    const sealScreen = document.getElementById('sealScreen');
+    const inviteScreen = document.getElementById('inviteScreen');
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let drawing = false;
+
+    function initScratch() {
+      if (!canvas || !ctx || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(240, rect.width);
+      canvas.height = Math.max(108, rect.height);
+      ctx.globalCompositeOperation = 'source-over';
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#f3d88c');
+      grad.addColorStop(0.5, '#c99b3b');
+      grad.addColorStop(1, '#f3d88c');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#3b0a12';
+      ctx.font = 'bold 17px Cinzel, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Scratch Here ✨', canvas.width / 2, canvas.height / 2 + 6);
+    }
+
+    document.getElementById('openSealBtn')?.addEventListener('click', async () => {
+      if (sealScreen) sealScreen.style.display = 'none';
+      inviteScreen?.classList.add('active');
+      musicBtn?.classList.add('visible');
+      requestAnimationFrame(initScratch);
+      await startMusic();
+    });
+
+    function scratchAt(clientX, clientY) {
+      if (!canvas || !ctx) return;
+      const r = canvas.getBoundingClientRect();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(clientX - r.left, clientY - r.top, 22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (canvas) {
+      canvas.addEventListener('pointerdown', (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
+      window.addEventListener('pointermove', (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
+      window.addEventListener('pointerup', () => { drawing = false; });
+    }
+
+    const target = new Date('2027-02-25T23:59:00+05:30').getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('cdDays', Math.floor(diff / 86400000));
+      set('cdHours', Math.floor((diff % 86400000) / 3600000));
+      set('cdMins', Math.floor((diff % 3600000) / 60000));
+      set('cdSecs', Math.floor((diff % 60000) / 1000));
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    document.getElementById('icsBtn')?.addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        'DTSTART:20270225T182900Z', 'DTEND:20270225T210000Z',
+        'SUMMARY:Praveen Kumar & Lalitha Wedding Sumuhurtham',
+        'DESCRIPTION:Swathi Nakshatram, Vrischika Lagnam. Pre-wedding lunch on 24 Feb 2027 at 12:00 PM IST at Padalapeta, Vizianagaram.',
+        'LOCATION:Savera Function Hall, Opp. A.U. Womens College, Sivajipalem, Visakhapatnam',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'wedding-sumuhurtham.ics';
+      a.click();
+    });
+
+    const shareUrl = location.href;
+    const waText = encodeURIComponent("You're warmly invited to Praveen Kumar & Lalitha's wedding on 25 Feb 2027 (11:59 PM) at Savera Function Hall, Visakhapatnam: " + shareUrl);
+    const waBtn = document.getElementById('waShareBtn');
+    if (waBtn) waBtn.href = 'https://wa.me/?text=' + waText;
+
+    const toast = document.getElementById('toast');
+    document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
+      try { await navigator.clipboard?.writeText(shareUrl); } catch {}
+      if (toast) {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      }
+    });
+
+    let telugu = false;
+    document.getElementById('langBtn')?.addEventListener('click', (e) => {
+      telugu = !telugu;
+      e.target.textContent = telugu ? 'English' : 'తెలుగు';
+      document.getElementById('topLabel').textContent = telugu ? 'వివాహ ఆహ్వానం' : 'Wedding Invitation';
+      document.getElementById('sealTelugu').textContent = 'శుభలేఖ • వివాహ ఆహ్వానం';
+      document.getElementById('sealKicker').textContent = telugu ? 'మా వివాహ వేడుకకు సాదర ఆహ్వానం' : "You're Invited to the Marriage of";
+      document.getElementById('coverDate').textContent = telugu ? 'గురువారం • 25 ఫిబ్రవరి 2027' : 'Thursday • 25 February 2027';
+      document.getElementById('sealHint').textContent = telugu ? 'సంగీతంతో తెరవడానికి ముద్రను తాకండి' : 'Tap the seal to open • with music';
+      document.getElementById('eldersText').textContent = telugu ? 'పెద్దల ఆశీస్సులతో' : 'With the Blessings of Our Elders';
+      document.getElementById('headlineText').innerHTML = telugu ? 'రెండు కుటుంబాలు, <em>ఒక శాశ్వత</em> ఆరంభం' : 'Two families, <em>one eternal</em> beginning';
+      document.getElementById('inviteCopy').textContent = telugu
+        ? 'మా కుటుంబ సభ్యులతో కలిసి మా వివాహ మహోత్సవానికి హాజరై ఆశీర్వదించవలసిందిగా సాదరంగా ఆహ్వానిస్తున్నాము.'
+        : 'Together with our families, we joyfully invite you to grace the marriage ceremony and share in our blessings.';
+      document.getElementById('groomRole').textContent = telugu ? 'వరుడు' : 'The Groom';
+      document.getElementById('groomName').textContent = telugu ? 'చి. ప్రవీణ్ కుమార్' : 'Chi. Praveen Kumar';
+      document.getElementById('groomParents').textContent = telugu
+        ? 'శ్రీ యర్రాప్రగడ ఉప్మాకరరావు చిట్టిబాబు & శ్రీమతి రమాదేవి గార్ల కుమారుడు'
+        : 'Beloved son of Sri Yerrapragada Upamakara Rao Chitti Babu & Smt. Rama Devi';
+      document.getElementById('brideRole').textContent = telugu ? 'వధువు' : 'The Bride';
+      document.getElementById('brideName').textContent = telugu ? 'చి.ల.సౌ. వీరభద్ర సత్య లలిత' : 'Chi.La.Sow. Veerabadra Satya Lalitha';
+      document.getElementById('brideParents').textContent = telugu
+        ? 'శ్రీ ఆలమూరు సుబ్బారావు & శ్రీమతి లక్ష్మీరత్నం గార్ల కుమార్తె, విశాఖపట్నం'
+        : 'Beloved daughter of Sri Alamuru Subba Rao & Smt. Lakshmi Ratnam, Visakhapatnam';
+    });
+  </script>
 </body>
 </html>
