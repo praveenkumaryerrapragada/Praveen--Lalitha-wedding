@@ -372,10 +372,13 @@
             </div>
 
             <!-- Stamp at the bottom after venues & share -->
-            <footer class="footer-stamp" aria-label="Wedding monogram stamp">
-              <div class="stamp-monogram">P<span>&amp;</span>L</div>
-              <div class="stamp-sub" id="stampSub">Praveen Kumar &amp; Lalitha · With love from both families</div>
-            </footer>
+           <footer class="footer-stamp" aria-label="Wedding monogram stamp">
+           <div class="stamp-monogram">P<span>&amp;</span>L</div>
+           <div class="stamp-sub" id="stampSub">
+               Praveen &amp; Lalitha<br />
+                With love from both families
+          </div>
+          </footer>
           </div>
         </section>
       </div>
@@ -598,9 +601,9 @@
       document.getElementById('brideParents').textContent = telugu
         ? 'శ్రీ ఆలమూరు సుబ్బారావు & శ్రీమతి లక్ష్మీరత్నం గార్ల కుమార్తె, విశాఖపట్నం'
         : 'Beloved daughter of Sri Alamuru Subba Rao & Smt. Lakshmi Ratnam, Visakhapatnam';
-      document.getElementById('stampSub').textContent = telugu
-        ? 'ప్రవీణ్ కుమార్ & లలిత · రెండు కుటుంబాల ఆశీస్సులతో'
-        : 'Praveen Kumar & Lalitha · With love from both families';
+      document.getElementById('stampSub').innerHTML = telugu
+        ? 'ప్రవీణ్ &amp; లలిత<br />రెండు కుటుంబాల ఆశీస్సులతో'
+        : 'Praveen &amp; Lalitha<br />With love from both families';
     });
   </script>
 </body>
