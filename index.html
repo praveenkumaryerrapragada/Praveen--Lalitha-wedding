@@ -317,7 +317,7 @@
         <!-- Split Seal Poster Screen -->
         <section class="seal-screen" id="sealScreen">
           <div class="seal-poster">
-            <img class="couple-img" src="Animated final.jpeg" alt="Praveen Kumar and Lalitha" />
+            <img class="couple-img" src="couple.jpg" alt="Praveen Kumar and Lalitha" />
             <div class="seal-poster-overlay">
               <div class="seal-poster-kicker" id="sealPosterKicker">Shubha Vivaham</div>
               <div class="seal-poster-names">Praveen &amp; Lalitha</div>
@@ -340,7 +340,7 @@
         <!-- Opened Invitation -->
         <section class="invite-screen" id="inviteScreen">
           <div class="poster-stage" aria-label="Animated wedding poster of Praveen Kumar and Lalitha">
-            <img class="couple-img" src="Couple.jpg" alt="Praveen Kumar and Lalitha" />
+            <img class="couple-img" src="couple.jpg" alt="Praveen Kumar and Lalitha" />
             <div class="sparkles"></div>
           </div>
 
@@ -404,6 +404,7 @@
               <div class="actions">
                 <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Savera+Function+hall/@17.7369473,83.326075,17z/data=!4m10!1m2!2m1!1sSavera+Function+Hall+Sivajipalem+Visakhapatnam!3m6!1s0x3a39430043c540bf:0xdd7d1b9afbfe6958!8m2!3d17.7366716!4d83.3289502!15sCi5TYXZlcmEgRnVuY3Rpb24gSGFsbCBTaXZhamlwYWxlbSBWaXNha2hhcGF0bmFtWjAiLnNhdmVyYSBmdW5jdGlvbiBoYWxsIHNpdmFqaXBhbGVtIHZpc2FraGFwYXRuYW2SARZmdW5jdGlvbl9yb29tX2ZhY2lsaXR5mgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJ0V05tUnNiREJoV0ZWM1pXNVdkVkZyVm5KbFZHaHRaRVpvTVUwell4QULgAQD6AQQIABAe!16s%2Fg%2F11zk6yt3vv?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">Location</a>
                 <a class="btn secondary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Praveen+Kumar+%26+Lalitha+Wedding+Sumuhurtham&dates=20270225T182900Z/20270225T210000Z&location=Savera+Function+Hall,+Sivajipalem,+Visakhapatnam">Add to Calendar</a>
+                <button class="btn secondary" type="button" id="icsBtn">.ics File</button>
               </div>
             </div>
 
@@ -473,7 +474,7 @@
       guestBanner.style.display = 'block';
     }
 
-    const SONG_SOURCES = ['song.mp3'];
+    const SONG_SOURCES = ['song.mp3', 'songs.mp3'];
     let audio = null;
     let audioUnlocked = false;
     let sourceIdx = 0;
@@ -505,7 +506,7 @@
         if (sourceIdx < SONG_SOURCES.length) {
           el.src = SONG_SOURCES[sourceIdx];
           el.load();
-          if (audioUnlocked) el.play().catch(() => {});
+          if (audioUnlocked) el.play().catch((err) => console.warn('Audio retry failed:', err));
         }
       });
       configureMediaSession(el);
@@ -517,9 +518,9 @@
       const el = createAudio();
       const promise = el.play();
       if (promise && typeof promise.then === 'function') {
-        promise.then(() => {
-          audioUnlocked = true;
-        }).catch(() => {});
+        promise
+          .then(() => { audioUnlocked = true; })
+          .catch((err) => console.warn('Audio play blocked/failed:', err));
       }
     }
 
