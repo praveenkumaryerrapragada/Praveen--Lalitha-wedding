@@ -335,143 +335,173 @@
   <div class="toast" id="toast">Link copied!</div>
 
   <script>
-    const petalsEl = document.getElementById('petals');
+  const petalsEl = document.getElementById('petals');
+  if (petalsEl) {
     for (let i = 0; i < 16; i++) {
       const p = document.createElement('div');
       p.className = 'petal';
-      p.style.left = Math.random() * 100 + '%';
+      p.style.left = (Math.random() * 100) + '%';
       p.style.animationDuration = (7 + Math.random() * 6) + 's';
       p.style.animationDelay = (Math.random() * 6) + 's';
       petalsEl.appendChild(p);
     }
+  }
 
-    const guest = new URLSearchParams(location.search).get('to');
-    if (guest) {
-      document.getElementById('guestGreeting').textContent = "Warmly welcoming " + guest;
-    }
+  const guest = new URLSearchParams(location.search).get('to');
+  const guestEl = document.getElementById('guestGreeting');
+  if (guest && guestEl) {
+    guestEl.textContent = 'Warmly welcoming ' + guest;
+  }
 
-    let telugu = false;
-    document.getElementById('langBtn').addEventListener('click', (e) => {
+  let telugu = false;
+  const langBtn = document.getElementById('langBtn');
+  if (langBtn) {
+    langBtn.addEventListener('click', (e) => {
       telugu = !telugu;
       e.target.textContent = telugu ? 'English' : 'తెలుగు';
-      document.getElementById('blessingText').textContent = telugu
-        ? 'శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు'
-        : 'SRIRASTHU • SUBHAMASTHU • AVIGHNAMASTHU';
-      document.getElementById('coupleHeading').innerHTML = telugu
-        ? 'ప్రవీణ్ కుమార్<br>&amp; లలిత'
-        : 'Praveen Kumar<br>&amp; Lalitha';
-      document.getElementById('inviteCopy').innerHTML = telugu
-        ? 'శ్రీ యర్రాప్రగడ ఉప్మాకరరావు చిట్టిబాబు &amp; శ్రీమతి రమాదేవి దంపతుల కుమారుడు <strong>ప్రవీణ్ కుమార్</strong> మరియు విశాఖపట్నం నివాసులు శ్రీ ఆలమూరు సుబ్బారావు &amp; లక్ష్మీరత్నం గార్ల కుమార్తె <strong>వీరభద్ర సత్య లలిత</strong> గార్ల వివాహ మహోత్సవానికి సాదర ఆహ్వానం.'
-        : 'Sri Yerrapragada Upamakara Rao Chitti Babu &amp; Smt. Rama Devi warmly invite you to the marriage of their son <strong>Chi. Praveen Kumar</strong> with <strong>Chi.La.Sow. Veerabadra Satya Lalitha</strong> (daughter of Sri Alamuru Subba Rao &amp; Smt. Lakshmi Ratnam, Visakhapatnam).';
+      const blessing = document.getElementById('blessingText');
+      const heading = document.getElementById('coupleHeading');
+      const copy = document.getElementById('inviteCopy');
+      if (blessing) {
+        blessing.textContent = telugu
+          ? 'శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు'
+          : 'SRIRASTHU • SUBHAMASTHU • AVIGHNAMASTHU';
+      }
+      if (heading) {
+        heading.innerHTML = telugu
+          ? 'ప్రవీణ్ కుమార్<br>&amp; లలిత'
+          : 'Praveen Kumar<br>&amp; Lalitha';
+      }
+      if (copy) {
+        copy.innerHTML = telugu
+          ? 'శ్రీ యర్రాప్రగడ ఉప్మాకరరావు చిట్టిబాబు &amp; శ్రీమతి రమాదేవి దంపతుల కుమారుడు <strong>ప్రవీణ్ కుమార్</strong> మరియు విశాఖపట్నం నివాసులు శ్రీ ఆలమూరు సుబ్బారావు &amp; లక్ష్మీరత్నం గార్ల కుమార్తె <strong>వీరభద్ర సత్య లలిత</strong> గార్ల వివాహ మహోత్సవానికి సాదర ఆహ్వానం.'
+          : 'Sri Yerrapragada Upamakara Rao Chitti Babu &amp; Smt. Rama Devi warmly invite you to the marriage of their son <strong>Chi. Praveen Kumar</strong> with <strong>Chi.La.Sow. Veerabadra Satya Lalitha</strong> (daughter of Sri Alamuru Subba Rao &amp; Smt. Lakshmi Ratnam, Visakhapatnam).';
+      }
     });
+  }
 
-    const target = new Date('2027-02-25T23:59:00+05:30').getTime();
-    function tick() {
-      const diff = Math.max(0, target - Date.now());
-      document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
-      document.getElementById('cdHours').textContent = Math.floor((diff % 86400000) / 3600000);
-      document.getElementById('cdMins').textContent = Math.floor((diff % 3600000) / 60000);
-      document.getElementById('cdSecs').textContent = Math.floor((diff % 60000) / 1000);
-    }
-    tick();
-    setInterval(tick, 1000);
+  const target = new Date('2027-02-25T23:59:00+05:30').getTime();
+  function tick() {
+    const diff = Math.max(0, target - Date.now());
+    const d = document.getElementById('cdDays');
+    const h = document.getElementById('cdHours');
+    const m = document.getElementById('cdMins');
+    const s = document.getElementById('cdSecs');
+    if (d) d.textContent = Math.floor(diff / 86400000);
+    if (h) h.textContent = Math.floor((diff % 86400000) / 3600000);
+    if (m) m.textContent = Math.floor((diff % 3600000) / 60000);
+    if (s) s.textContent = Math.floor((diff % 60000) / 1000);
+  }
+  tick();
+  setInterval(tick, 1000);
 
-    const canvas = document.getElementById('scratchCanvas');
-    const ctx = canvas.getContext('2d');
-    let drawing = false;
-    function initScratch() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
-      ctx.globalCompositeOperation = 'source-over';
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#f3d88c');
-      grad.addColorStop(0.5, '#c99b3b');
-      grad.addColorStop(1, '#f3d88c');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#3b0a12';
-      ctx.font = 'bold 17px Cinzel, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Scratch Here ✨', canvas.width / 2, canvas.height / 2 + 6);
-    }
-    initScratch();
-    function scratchAt(clientX, clientY) {
-      const r = canvas.getBoundingClientRect();
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(clientX - r.left, clientY - r.top, 22, 0, Math.PI * 2);
-      ctx.fill();
-    }
+  const canvas = document.getElementById('scratchCanvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  let drawing = false;
+  function initScratch() {
+    if (!canvas || !ctx || !canvas.parentElement) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+    ctx.globalCompositeOperation = 'source-over';
+    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    grad.addColorStop(0, '#f3d88c');
+    grad.addColorStop(0.5, '#c99b3b');
+    grad.addColorStop(1, '#f3d88c');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#3b0a12';
+    ctx.font = 'bold 17px Cinzel, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Scratch Here ✨', canvas.width / 2, canvas.height / 2 + 6);
+  }
+  initScratch();
+  function scratchAt(clientX, clientY) {
+    if (!canvas || !ctx) return;
+    const r = canvas.getBoundingClientRect();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(clientX - r.left, clientY - r.top, 22, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (canvas) {
     canvas.addEventListener('pointerdown', (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
     window.addEventListener('pointermove', (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
     window.addEventListener('pointerup', () => { drawing = false; });
-    document.getElementById('resetScratch').addEventListener('click', initScratch);
+  }
+  document.getElementById('resetScratch')?.addEventListener('click', initScratch);
 
-    document.getElementById('icsBtn').addEventListener('click', () => {
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
-        'DTSTART:20270225T182900Z', 'DTEND:20270225T210000Z',
-        'SUMMARY:Praveen Kumar & Lalitha Sumuhurtham',
-        'LOCATION:Savera Function Hall, Sivajipalem, Visakhapatnam',
-        'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'wedding-sumuhurtham.ics';
-      a.click();
-    });
+  document.getElementById('icsBtn')?.addEventListener('click', () => {
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+      'DTSTART:20270225T182900Z', 'DTEND:20270225T210000Z',
+      'SUMMARY:Praveen Kumar & Lalitha Sumuhurtham',
+      'DESCRIPTION:Swathi Nakshatram, Vrischika Lagnam. Pre-wedding lunch on 24 Feb 2027 at 12:00 PM IST at Padalapeta, Vizianagaram.',
+      'LOCATION:Savera Function Hall, Opp. A.U. Womens College, Sivajipalem, Visakhapatnam',
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'wedding-sumuhurtham.ics';
+    a.click();
+  });
 
-    const shareUrl = location.href;
-    const waText = encodeURIComponent(You're warmly invited to Praveen Kumar & Lalitha's wedding on 25 Feb 2027 (11:59 PM) at Savera Function Hall, Visakhapatnam: ${shareUrl});
-    document.getElementById('waShareBtn').href = https://wa.me/?text=${waText};
-    const toast = document.getElementById('toast');
-    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
-      await navigator.clipboard?.writeText(shareUrl);
+  const shareUrl = location.href;
+  const waText = encodeURIComponent("You're warmly invited to Praveen Kumar & Lalitha's wedding on 25 Feb 2027 (11:59 PM) at Savera Function Hall, Visakhapatnam: " + shareUrl);
+  const waBtn = document.getElementById('waShareBtn');
+  if (waBtn) waBtn.href = 'https://wa.me/?text=' + waText;
+
+  const toast = document.getElementById('toast');
+  document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
+    try { await navigator.clipboard?.writeText(shareUrl); } catch {}
+    if (toast) {
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2000);
-    });
-
-    const audio = document.getElementById('bgAudio');
-    const musicBtn = document.getElementById('musicBtn');
-    let playing = false, synthTimer = null, actx = null;
-    function startSynth() {
-      const Notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
-      actx = new (window.AudioContext || window.webkitAudioContext)();
-      let i = 0;
-      const playNote = () => {
-        const osc = actx.createOscillator();
-        const gain = actx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = Notes[i++ % Notes.length];
-        gain.gain.setValueAtTime(0.001, actx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.04, actx.currentTime + 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1.4);
-        osc.connect(gain).connect(actx.destination);
-        osc.start();
-        osc.stop(actx.currentTime + 1.45);
-      };
-      playNote();
-      synthTimer = setInterval(playNote, 1200);
     }
-    musicBtn.addEventListener('click', async () => {
-      if (!playing) {
-        try {
-          await audio.play();
-        } catch {
-          startSynth();
-        }
-        playing = true;
-        musicBtn.textContent = '❚❚ Pause Music';
-      } else {
-        audio.pause();
-        clearInterval(synthTimer);
-        actx?.close();
-        playing = false;
-        musicBtn.textContent = '♪ Play Music';
+  });
+
+  const audio = document.getElementById('bgAudio');
+  const musicBtn = document.getElementById('musicBtn');
+  let playing = false, synthTimer = null, actx = null;
+  function startSynth() {
+    const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    let i = 0;
+    const playNote = () => {
+      const osc = actx.createOscillator();
+      const gain = actx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[i++ % notes.length];
+      gain.gain.setValueAtTime(0.001, actx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, actx.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1.4);
+      osc.connect(gain).connect(actx.destination);
+      osc.start();
+      osc.stop(actx.currentTime + 1.45);
+    };
+    playNote();
+    synthTimer = setInterval(playNote, 1200);
+  }
+  musicBtn?.addEventListener('click', async () => {
+    if (!playing) {
+      try {
+        await audio.play();
+        musicBtn.textContent = '❚❚ Pause Song';
+      } catch {
+        startSynth();
+        musicBtn.textContent = '❚❚ Pause Chime';
       }
-    });
-  </script>
+      playing = true;
+    } else {
+      audio?.pause();
+      clearInterval(synthTimer);
+      actx?.close();
+      actx = null;
+      playing = false;
+      musicBtn.textContent = '♪ Play Music';
+    }
+  });
+</script>
 </body>
 </html>
